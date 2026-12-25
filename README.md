@@ -1,62 +1,44 @@
-# WellWise Suggester — Health Recommendation System
+# WellWise Suggester
 
-[![Build Status](https://img.shields.io/github/workflow/status/IShauryaI/wellwise-suggester/CI)](https://github.com/IShauryaI/wellwise-suggester/actions)
-[![License](https://img.shields.io/github/license/IShauryaI/wellwise-suggester)](LICENSE)
+The first version of a health website that suggests medicines, vitamins and skincare from a short form. It is a website only. The finished project, with a trained model and real accounts, is [Wellbeing Platform](https://github.com/IShauryaI/wellbeingaifinalversion).
 
-## Overview
+> This is a student project for learning, not medical advice. Ask a doctor or pharmacist before you take, change or stop any medicine.
 
-An intelligent health recommendation system that provides personalized wellness suggestions based on user health profiles and preferences. Built with React and TypeScript, featuring machine learning algorithms for health insights and lifestyle recommendations.
+## What it does
 
-## Features
+| Page | What happens |
+| --- | --- |
+| Medicine suggestions | Asks six questions, looks for words such as "fever" or "throat", and suggests common medicines. It skips some of them if you list an allergy |
+| Vitamins | Suggests supplements and foods that match your health goals |
+| Skincare | Builds a routine from your skin type and concerns |
+| Medicine reviews | A review form with sample reviews |
+| Company pages | Sign up, log in and a dashboard with sample data |
 
-- **Personalized Health Suggestions** - AI-driven recommendations based on user profile
-- **Wellness Analytics** - Health metrics tracking and trend analysis
-- **Lifestyle Guidance** - Nutrition, exercise, and mental health tips
-- **Progress Monitoring** - Goal setting and achievement tracking
-- **Interactive Dashboard** - Visual health insights and reports
-- **Responsive Design** - Cross-platform compatibility
+There is also a light and a dark theme.
 
-## Tech Stack
+## How it works
 
-**Frontend**: TypeScript, React 18, Vite  
-**UI Framework**: Tailwind CSS, shadcn/ui  
-**State Management**: React Hook Form, Context API  
-**Build Tool**: Vite with SWC  
-**Deployment**: Vercel/Netlify
+The suggestions come from fixed rules written in the code. There is no machine learning in this version and no server.
 
-## Getting Started
+- Logging in and signing up are only shown on the screen. No account is created or checked.
+- Reviews and form answers are not saved or sent anywhere.
+- The short wait before a result is added on purpose, to show the loading screen.
 
-### Prerequisites
-- Node.js 18+
-- npm, yarn, or pnpm
+These limits are why the project was rebuilt with a trained text model, a Django accounts service and a database.
 
-### Installation
+## Run it
+
+You need Node.js 20 or newer.
+
 ```bash
-# Clone the repository
 git clone https://github.com/IShauryaI/wellwise-suggester.git
-
-# Navigate to project directory
 cd wellwise-suggester
-
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
 ```
 
-### Available Scripts
-```bash
-npm run dev        # Start development server
-npm run build      # Build for production
-npm run lint       # Run ESLint
-npm run preview    # Preview production build
-```
+Open the address shown in the terminal. Use `npm run build` to make the final files and `npm run lint` to check the code.
 
-## Contributing
+## Built with
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines.
-
-## License
-
-This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
+React 18, TypeScript, Vite, Tailwind CSS and shadcn/ui
